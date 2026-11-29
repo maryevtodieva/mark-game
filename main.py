@@ -1,7 +1,7 @@
 import asyncio, pygame, random, os, sys
 
 pygame.init()
-pygame.mixer.init()
+
 BASE = os.path.dirname(__file__)
 ASSET = BASE
 

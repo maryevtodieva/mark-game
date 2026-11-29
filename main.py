@@ -3,7 +3,7 @@ import asyncio, pygame, random, os, sys
 pygame.init()
 pygame.mixer.init()
 BASE = os.path.dirname(__file__)
-ASSET = os.path.join(BASE, 'assets')
+ASSET = BASE
 
 def load_img(name):
     return pygame.image.load(os.path.join(ASSET, name)).convert_alpha()

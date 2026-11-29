@@ -1,3 +1,4 @@
+
 import asyncio, pygame, random, os, sys
 
 pygame.init()
@@ -5,14 +6,14 @@ pygame.init()
 BASE = os.path.dirname(__file__)
 ASSET = BASE
 
-def load_img(name):
-    return pygame.image.load(os.path.join(ASSET, name)).convert_alpha()
-
-# Scratch stage is 480 x 360. Scale to the available screen while preserving aspect ratio.
 W, H = 480, 360
-screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN | pygame.SCALED)
+
+screen = pygame.display.set_mode((W, H), pygame.SCALED)
 pygame.display.set_caption('Ёжик — игра')
 clock = pygame.time.Clock()
+
+def load_img(name):
+    return pygame.image.load(os.path.join(ASSET, name)).convert_alpha()
 
 bg_canyon = load_img('canyon.png')
 bg_forest = load_img('forest_castle.png')

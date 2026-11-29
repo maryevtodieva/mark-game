@@ -1,4 +1,3 @@
-
 import asyncio, pygame, random, os, sys
 
 pygame.init()
@@ -28,8 +27,8 @@ girl_w, girl_h = 90, 120
 car_w, car_h = 40, 40
 girl = pygame.transform.smoothscale(girl, (girl_w, girl_h))
 car = pygame.transform.smoothscale(car, (car_w, car_h))
-player_x, player_y = 60, H - girl_h
-car_x, car_y = 62, 150
+player_x, player_y = 60, H - girl_h // 2
+car_x, car_y = 62, -car_h // 2
 score = 0
 running = False
 font = pygame.font.SysFont('monospace', 18, bold=True)
@@ -82,10 +81,10 @@ async def main():
             if keys[pygame.K_RIGHT]: player_x += 10
             if keys[pygame.K_LEFT]: player_x -= 10
             player_x = max(-20, min(410, player_x))
-            car_y -= 5
-            if car_y < -170:
+            car_y += 5
+            if car_y > H + car_h // 2:
                 car_x = random.randint(-210, 210)
-                car_y = 180
+                car_y = -car_h // 2
             # Collision detection, score increase and random reset
             pbox = pygame.Rect(player_x-girl_w//2, player_y-girl_h//2, girl_w, girl_h)
             cbox = pygame.Rect(car_x-car_w//2, car_y-car_h//2, car_w, car_h)
@@ -95,7 +94,7 @@ async def main():
                     try: collision_sound.play()
                     except: pass
                 car_x = random.randint(-210, 210)
-                car_y = 180
+                car_y = -car_h // 2
         # Background rotates among the 3 supplied photo backgrounds for demo continuity
         bg = bg_canyon
         scaled_bg = pygame.transform.smoothscale(bg, (vw, vh))

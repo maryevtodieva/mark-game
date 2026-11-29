@@ -40,7 +40,7 @@ jobs:
           done
 
       - name: Build game for browser
-        run: pygbag --build .
+        run: pygbag --ume_block 0 --build .
 
       - name: Upload game artifact
         uses: actions/upload-pages-artifact@v3

@@ -27,10 +27,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pygbag
-        run: pip install pygbag
-         sudo apt-get update
+      - name: Install Pygbag and FFmpeg
+        run: |
+          pip install pygbag
+          sudo apt-get update
           sudo apt-get install -y ffmpeg
+
+      - name: Convert audio to OGG
+        run: |
           for file in *.wav; do
             ffmpeg -y -i "$file" "${file%.wav}.ogg"
           done

@@ -29,6 +29,11 @@ jobs:
 
       - name: Install Pygbag
         run: pip install pygbag
+         sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          for file in *.wav; do
+            ffmpeg -y -i "$file" "${file%.wav}.ogg"
+          done
 
       - name: Build game for browser
         run: pygbag --build .

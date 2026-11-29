@@ -80,8 +80,8 @@ async def main():
         if running:
             if keys[pygame.K_RIGHT]: player_x += 10
             if keys[pygame.K_LEFT]: player_x -= 10
-            player_x = max(-20, min(410, player_x))
-            car_y += 5
+            # player_x = max(-20, min(410, player_x))
+            # car_y = 5
             if car_y > H + car_h // 2:
                 car_x = random.randint(-210, 210)
                 car_y = -car_h // 2

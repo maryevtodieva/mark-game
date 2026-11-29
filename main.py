@@ -34,7 +34,7 @@ running = False
 font = pygame.font.SysFont('monospace', 18, bold=True)
 small_font = pygame.font.SysFont('monospace', 13)
 try:
-    collision_sound = pygame.mixer.Sound(os.path.join(ASSET, 'collision.wav'))
+    collision_sound = pygame.mixer.Sound(os.path.join(ASSET, 'collision.ogg'))
 except Exception:
     collision_sound = None
 

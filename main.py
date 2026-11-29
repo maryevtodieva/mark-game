@@ -81,13 +81,15 @@ async def main():
             if keys[pygame.K_RIGHT]: player_x += 10
             if keys[pygame.K_LEFT]: player_x -= 10
             # player_x = max(-20, min(410, player_x))
-            # car_y = 5
+            car_y += 5
             if car_y > H + car_h // 2:
                 car_x = random.randint(-210, 210)
                 car_y = -car_h // 2
+                
             # Collision detection, score increase and random reset
             pbox = pygame.Rect(player_x-girl_w//2, player_y-girl_h//2, girl_w, girl_h)
             cbox = pygame.Rect(car_x-car_w//2, car_y-car_h//2, car_w, car_h)
+            
             if pbox.colliderect(cbox):
                 score += 1
                 if collision_sound:
@@ -95,6 +97,7 @@ async def main():
                     except: pass
                 car_x = random.randint(-210, 210)
                 car_y = -car_h // 2
+                
         # Background rotates among the 3 supplied photo backgrounds for demo continuity
         bg = bg_canyon
         scaled_bg = pygame.transform.smoothscale(bg, (vw, vh))

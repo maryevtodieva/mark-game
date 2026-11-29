@@ -64,8 +64,19 @@ async def main():
             if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 pygame.display.toggle_fullscreen()
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if play_rect.collidepoint(mouse): running = True
-                elif stop_rect.collidepoint(mouse): running = False
+                # Use the coordinates attached to the event. In browser builds,
+                # pygame.mouse.get_pos() can lag behind the click event.
+                click_pos = getattr(event, "pos", mouse)
+                if play_rect.collidepoint(click_pos):
+                    running = True
+                elif stop_rect.collidepoint(click_pos):
+                    running = False
+                elif not running and stage_rect.collidepoint(click_pos):
+                    # The play control remains easy to activate on touch screens
+                    # and when the browser scales the canvas.
+                    running = True
+            if event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE):
+                running = not running
         keys = pygame.key.get_pressed()
         if running:
             if keys[pygame.K_RIGHT]: player_x += 10
@@ -102,6 +113,15 @@ async def main():
         pygame.draw.rect(screen, (255,255,255), score_plate)
         pygame.draw.rect(screen, (0,0,0), score_plate, max(1,int(1.5*sx)))
         screen.blit(score_text, (score_plate.x+8, score_plate.y+5))
+        # Clear running-state hint and large start target before the first move.
+        if not running:
+            overlay = pygame.Surface((vw, vh), pygame.SRCALPHA)
+            overlay.fill((0, 0, 0, 55))
+            screen.blit(overlay, (ox, oy))
+            hint = font.render('CLICK TO PLAY', True, (255, 255, 255))
+            hint_rect = hint.get_rect(center=(ox + vw // 2, oy + vh // 2))
+            screen.blit(hint, hint_rect)
+
         # minimal Play / Stop outlined buttons
         for r in (play_rect, stop_rect):
             pygame.draw.rect(screen, (255,255,255), r, border_radius=7)
